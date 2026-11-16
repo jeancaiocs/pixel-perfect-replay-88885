@@ -141,7 +141,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="contato" className="bg-primary py-24 text-primary-foreground sm:py-32">
+        <section id="contato" className="bg-primary pt-24 pb-32 text-primary-foreground sm:py-32">
           <div className="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-2">
             <div>
               <h2 className="text-3xl font-semibold sm:text-4xl">Precisa de atendimento para seu veículo?</h2>
