@@ -1,7 +1,7 @@
-// Edite aqui os dados da oficina. Confirme o WhatsApp antes de publicar.
+// Dados centrais da oficina, usados nos conteúdos e links de contato do site.
 export const site = {
   nome: "Auto Mecânica Brasiliense",
-  whatsapp: "5544984564849", // provisório — formato: 55 + DDD + número
+  whatsapp: "5544984564849", // confirmado — formato: 55 + DDD + número
   telefoneExibicao: "(44) 98456-4849",
   mensagemWhatsapp: "Olá! Gostaria de atendimento para meu veículo.",
   endereco: "Av. Rondônia, 3702 - Zona VII, Umuarama - PR",
@@ -11,12 +11,10 @@ export const site = {
     { dia: "Sábado", hora: "08h às 12h" },
     { dia: "Domingo", hora: "Fechado" },
   ],
-  // Textos gerais — substitua pelos serviços confirmados pela oficina.
+  // Apresentação geral, sem afirmar serviços específicos ainda não confirmados.
   servicos: [
-    { titulo: "Manutenção preventiva", texto: "Acompanhamento do seu veículo para manter o bom funcionamento no dia a dia." },
-    { titulo: "Avaliação e diagnóstico", texto: "Análise cuidadosa para entender o que o seu veículo precisa." },
-    { titulo: "Manutenção corretiva", texto: "Atendimento para resolver problemas identificados no veículo." },
-    { titulo: "Orientação ao cliente", texto: "Explicações claras sobre o serviço, antes de qualquer decisão." },
+    { titulo: "Atendimento para veículos", texto: "Converse com a oficina sobre a necessidade do seu veículo e consulte o atendimento disponível." },
+    { titulo: "Manutenção automotiva", texto: "Consulte pelo WhatsApp as opções de manutenção disponíveis para o seu veículo." },
   ],
 };
 export const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.mensagemWhatsapp)}`;

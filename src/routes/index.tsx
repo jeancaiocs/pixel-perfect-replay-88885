@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { site, whatsappUrl, mapsUrl } from "@/config/site";
 import hero from "@/assets/hero-oficina.jpg";
+import sobre from "@/assets/sobre-oficina.jpg";
 import g1 from "@/assets/galeria-ferramentas.jpg";
 import g2 from "@/assets/galeria-motor.jpg";
 import g3 from "@/assets/galeria-roda.jpg";
@@ -34,6 +35,15 @@ function WaIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
       <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
+    </svg>
+  );
+}
+
+function MapPinIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
     </svg>
   );
 }
@@ -96,34 +106,51 @@ function Index() {
           </div>
         </section>
 
-        <section id="sobre" className="py-24 sm:py-32">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1fr_1.2fr] md:gap-20">
+        <section id="sobre" className="py-20 sm:py-28">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[0.95fr_1.05fr] md:gap-16">
             <div>
               <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">Sobre</p>
               <h2 className="mt-3 text-3xl font-semibold text-primary sm:text-4xl">Conheça a Auto Mecânica Brasiliense</h2>
+              <figure className="mt-8">
+                <img
+                  src={sobre}
+                  alt="Mecânico trabalhando em um veículo (imagem ilustrativa)"
+                  loading="lazy"
+                  width={1024}
+                  height={1152}
+                  className="aspect-[4/3] w-full rounded-lg object-cover md:aspect-[4/5]"
+                />
+                <figcaption className="mt-2 text-xs text-muted-foreground">Imagem ilustrativa</figcaption>
+              </figure>
             </div>
             <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-              <p>A Auto Mecânica Brasiliense é uma oficina mecânica localizada na Av. Rondônia, em Umuarama, Paraná.</p>
-              <p>Nosso compromisso é receber cada cliente com atenção, conversar com clareza sobre o que o veículo precisa e cuidar do seu carro com responsabilidade.</p>
-              <p>Fale com a gente pelo WhatsApp ou faça uma visita à oficina.</p>
+              <p>A Auto Mecânica Brasiliense fica na Av. Rondônia, em Umuarama, Paraná.</p>
+              <p>Fale com a gente pelo WhatsApp para consultar o atendimento para o seu veículo ou faça uma visita à oficina.</p>
             </div>
           </div>
         </section>
 
-        <section id="servicos" className="bg-secondary py-24 sm:py-32">
+        <section id="servicos" className="bg-secondary py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
             <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">Serviços</p>
-            <h2 className="mt-3 max-w-xl text-3xl font-semibold text-primary sm:text-4xl">Manutenção automotiva</h2>
-            <p className="mt-4 max-w-xl text-muted-foreground">Entre em contato para saber como podemos atender o seu veículo.</p>
-            <ol className="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
+            <h2 className="mt-3 max-w-xl text-3xl font-semibold text-primary sm:text-4xl">Atendimento e manutenção automotiva</h2>
+            <ol className="mt-12 grid gap-5 md:grid-cols-2">
               {site.servicos.map((s, i) => (
-                <li key={s.titulo} className="bg-card p-8">
-                  <span className="font-display text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-xl font-semibold text-primary">{s.titulo}</h3>
-                  <p className="mt-2 text-muted-foreground">{s.texto}</p>
+                <li key={s.titulo} className="rounded-lg border border-border bg-card p-7 shadow-sm sm:p-8">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-secondary font-display text-sm font-semibold text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-6 text-2xl font-semibold text-primary">{s.titulo}</h3>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{s.texto}</p>
                 </li>
               ))}
             </ol>
+            <div className="mt-6 flex flex-col gap-5 rounded-lg border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+              <p className="max-w-xl text-lg font-medium text-primary">Entre em contato para consultar os serviços disponíveis.</p>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90">
+                <WaIcon /> Consultar pelo WhatsApp
+              </a>
+            </div>
           </div>
         </section>
 
@@ -153,7 +180,14 @@ function Index() {
             <dl className="space-y-8">
               <div>
                 <dt className="text-sm uppercase tracking-[0.2em] text-accent">Endereço</dt>
-                <dd className="mt-2 text-lg"><a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{site.endereco}</a></dd>
+                <dd className="mt-2 text-lg">
+                  <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{site.endereco}</a>
+                  <div>
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-md border border-primary-foreground/25 px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-foreground/10">
+                      <MapPinIcon /> Ver localização no Google Maps
+                    </a>
+                  </div>
+                </dd>
               </div>
               <div>
                 <dt className="text-sm uppercase tracking-[0.2em] text-accent">Horário de funcionamento</dt>
